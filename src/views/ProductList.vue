@@ -1,5 +1,6 @@
 <template>
   <div class="product-list">
+    <CategoryNav />
     <div class="page-header">
       <h1>发现好物</h1>
       <p>精选商品，品质生活</p>
@@ -30,6 +31,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
+import CategoryNav from '@/components/CategoryNav.vue'
 
 const router = useRouter()
 const cartStore = useCartStore()

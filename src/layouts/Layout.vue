@@ -33,20 +33,6 @@
       </div>
     </header>
     <div class="main-wrapper">
-      <aside class="sidebar">
-        <div class="sidebar-header">
-          <span class="sidebar-icon">📦</span>
-          <h3>商品分类</h3>
-        </div>
-        <ul class="category-list">
-          <li v-for="category in categories" :key="category.id">
-            <router-link :to="`/?category=${category.id}`" class="category-item" active-class="active">
-              <span class="category-emoji">{{ category.emoji }}</span>
-              <span>{{ category.name }}</span>
-            </router-link>
-          </li>
-        </ul>
-      </aside>
       <main class="main-content">
         <router-view />
       </main>
@@ -62,15 +48,6 @@ import { storeToRefs } from 'pinia'
 const router = useRouter()
 const userStore = useUserStore()
 const { isLoggedIn, userInfo } = storeToRefs(userStore)
-
-const categories = [
-  { id: 1, name: '数码产品', emoji: '📱' },
-  { id: 2, name: '服装鞋帽', emoji: '👔' },
-  { id: 3, name: '家居生活', emoji: '🏡' },
-  { id: 4, name: '食品饮料', emoji: '🍎' },
-  { id: 5, name: '美妆护肤', emoji: '💄' },
-  { id: 6, name: '运动户外', emoji: '⚽' }
-]
 
 const handleLogout = () => {
   userStore.logout()
@@ -226,80 +203,11 @@ const handleLogout = () => {
   max-width: 1400px;
   width: 100%;
   margin: 0 auto;
-  gap: 24px;
   padding: 24px;
-}
-
-.sidebar {
-  width: 240px;
-  background-color: var(--bg-white);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 20px;
-  height: fit-content;
-  position: sticky;
-  top: 94px;
-}
-
-.sidebar-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.sidebar-icon {
-  font-size: 20px;
-}
-
-.sidebar-header h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.category-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.category-list li {
-  margin-bottom: 4px;
-}
-
-.category-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  color: var(--text-secondary);
-  border-radius: var(--radius-md);
-  transition: all 0.2s;
-}
-
-.category-item:hover {
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-}
-
-.category-item.active {
-  background-color: rgba(103, 194, 58, 0.1);
-  color: var(--primary-color);
-  font-weight: 500;
-}
-
-.category-emoji {
-  font-size: 18px;
 }
 
 .main-content {
   flex: 1;
-  background-color: var(--bg-white);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 32px;
+  background-color: transparent;
 }
 </style>

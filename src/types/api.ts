@@ -37,3 +37,18 @@ export interface RegisterParams {
   phone: string
   password: string
 }
+
+// 商品分类类型定义
+export interface Category {
+  id: number
+  name: string
+  parentId: number
+  level: number
+  sort: number
+  status: number
+  icon?: string
+  children?: Category[]
+}
+
+// 分类树响应数据
+export type CategoryTreeData = Category[]
